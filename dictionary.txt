@@ -1,0 +1,35 @@
+# 辞書ファイル (dictionary.txt)
+# 形式: 誤変換, 正しい表記
+# 行頭が # の行はコメントとして無視されます
+
+# ツール名
+マークミスパン, MacWhisper
+ガス, GAS
+オブシディアン, Obsidian
+チャットGPT, ChatGPT
+ノーション, Notion
+カーサー, Cursor
+ビジュアルスタジオコード, Visual Studio Code
+ブイエスコード, VS Code
+ギットハブ, GitHub
+スラック, Slack
+ディスコード, Discord
+
+# プログラミング用語
+パイソン, Python
+ジャバスクリプト, JavaScript
+タイプスクリプト, TypeScript
+リアクト, React
+ネクスト, Next.js
+ノード, Node.js
+エーピーアイ, API
+
+# AI関連
+ジェミニ, Gemini
+オープンAI, OpenAI
+クロード, Claude
+GPT4, GPT-4
+ラマ, LLaMA
+
+# その他よく使う用語
+# ここに自分がよく使う用語を追加してください

@@ -1,0 +1,24 @@
+{
+    "paths": {
+        "watch_folder": "C:\\Users\\YourName\\VoiceInput",
+        "transcribed_folder": "C:\\Users\\YourName\\Google Drive\\VoiceToArticle\\Transcribed",
+        "article_output_folder": "C:\\Users\\YourName\\Google Drive\\VoiceToArticle\\Articles",
+        "obsidian_vault": "C:\\Users\\YourName\\Documents\\Obsidian\\MyVault\\Articles",
+        "dictionary_file": "C:\\Users\\YourName\\Google Drive\\VoiceToArticle\\dictionary.txt"
+    },
+    "whisper": {
+        "model": "large-v3",
+        "language": "ja",
+        "device": "cuda",
+        "compute_type": "float16"
+    },
+    "ai": {
+        "provider": "gemini",
+        "model": "gemini-1.5-pro",
+        "api_key_env": "GEMINI_API_KEY"
+    },
+    "article": {
+        "default_prompt": "以下の文字起こしテキストを、読みやすいブログ記事形式に整形してください。Markdown形式で出力してください。",
+        "max_tokens": 4096
+    }
+}

@@ -1,0 +1,13 @@
+# 音声→記事自動生成システム Python依存関係
+
+# Whisper文字起こし（高速版）
+faster-whisper>=1.0.0
+
+# GPU使用時に必要（オプション）
+# CUDA 11.x の場合
+# nvidia-cublas-cu11
+# nvidia-cudnn-cu11
+
+# CUDA 12.x の場合
+# nvidia-cublas-cu12
+# nvidia-cudnn-cu12
