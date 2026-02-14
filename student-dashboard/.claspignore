@@ -1,0 +1,7 @@
+deploy.sh
+SETUP.md
+.claspignore
+.git/**
+node_modules/**
+README.md
+*.md
