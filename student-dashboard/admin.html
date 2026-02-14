@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ダッシュボード管理画面</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #6C5CE7;
+      --primary-light: #A29BFE;
+      --secondary: #00CEC9;
+      --accent-orange: #E8734A;
+      --accent-green: #00B894;
+      --accent-pink: #FD79A8;
+      --accent-red: #FF7675;
+      --bg-main: #F5F6FA;
+      --bg-card: #FFFFFF;
+      --text-dark: #2D3436;
+      --text-mid: #636E72;
+      --text-light: #B2BEC3;
+      --border: #E8E8EE;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+      --radius: 12px;
+    }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--bg-main);
+      color: var(--text-dark);
+      min-height: 100vh;
+    }
+
+    /* ==================== ヘッダー ==================== */
+    .header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      padding: 20px 24px;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header h1 {
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-link {
+      color: white;
+      text-decoration: none;
+      font-size: 13px;
+      background: rgba(255,255,255,0.2);
+      padding: 6px 14px;
+      border-radius: 20px;
+      transition: background 0.2s;
+    }
+
+    .header-link:hover {
+      background: rgba(255,255,255,0.3);
+    }
+
+    /* ==================== タブ ==================== */
+    .tab-bar {
+      background: white;
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tab-item {
+      padding: 12px 20px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-mid);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-item:hover {
+      color: var(--primary);
+      background: #F8F7FF;
+    }
+
+    .tab-item.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .tab-item .material-icons-round {
+      font-size: 18px;
+    }
+
+    /* ==================== コンテンツ ==================== */
+    .content {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* ==================== カード ==================== */
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-body {
+      padding: 18px;
+    }
+
+    /* ==================== フォーム ==================== */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-mid);
+      margin-bottom: 4px;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+      background: #FAFAFA;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--primary);
+      background: white;
+    }
+
+    .form-textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 500px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==================== ボタン ==================== */
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #5A4BD1;
+    }
+
+    .btn-success {
+      background: var(--accent-green);
+      color: white;
+    }
+
+    .btn-danger {
+      background: var(--accent-red);
+      color: white;
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+
+    /* ==================== テーブル ==================== */
+    .table-container {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    th {
+      background: #F8F9FE;
+      font-weight: 700;
+      color: var(--text-mid);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    tr:hover {
+      background: #FAFBFF;
+    }
+
+    /* ==================== 時間割テーブル ==================== */
+    .timetable-edit-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .timetable-edit-table th,
+    .timetable-edit-table td {
+      padding: 6px 4px;
+      text-align: center;
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .timetable-edit-table th {
+      background: var(--primary);
+      color: white;
+      font-size: 12px;
+    }
+
+    .timetable-edit-table th:first-child {
+      width: 50px;
+    }
+
+    .timetable-edit-table .day-header {
+      background: #F0F0F5;
+      font-weight: 700;
+      color: var(--text-dark);
+      width: 40px;
+    }
+
+    .timetable-edit-table input {
+      width: 100%;
+      padding: 6px 4px;
+      border: none;
+      text-align: center;
+      font-family: inherit;
+      font-size: 13px;
+      background: transparent;
+      outline: none;
+    }
+
+    .timetable-edit-table input:focus {
+      background: #F8F7FF;
+    }
+
+    /* ==================== リンク設定 ==================== */
+    .link-item {
+      display: grid;
+      grid-template-columns: 1fr 2fr 100px 1fr auto;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .link-item:last-child {
+      border-bottom: none;
+    }
+
+    @media (max-width: 600px) {
+      .link-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 12px 0;
+      }
+    }
+
+    .link-item input {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .link-item input:focus {
+      border-color: var(--primary);
+    }
+
+    /* ==================== 提出状況 ==================== */
+    .submission-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .summary-card {
+      padding: 14px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .summary-card .number {
+      font-size: 28px;
+      font-weight: 900;
+    }
+
+    .summary-card .label {
+      font-size: 12px;
+      margin-top: 4px;
+      opacity: 0.8;
+    }
+
+    .summary-hw { background: linear-gradient(135deg, #6C5CE720, #A29BFE20); color: var(--primary); }
+    .summary-submitted { background: linear-gradient(135deg, #00B89420, #55EFC420); color: var(--accent-green); }
+    .summary-students { background: linear-gradient(135deg, #FD79A820, #E8439320); color: var(--accent-pink); }
+
+    /* ==================== トースト ==================== */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--text-dark);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 24px;
+      font-size: 14px;
+      font-weight: 500;
+      z-index: 10000;
+      transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast.success { background: var(--accent-green); }
+    .toast.error { background: var(--accent-red); }
+
+    /* ==================== ローディング ==================== */
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: var(--text-light);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge-active {
+      background: #E6FFF5;
+      color: var(--accent-green);
+    }
+
+    .badge-inactive {
+      background: #FFF0F0;
+      color: var(--accent-red);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 30px;
+      color: var(--text-light);
+    }
+
+    .empty-state .material-icons-round {
+      font-size: 48px;
+      opacity: 0.4;
+      display: block;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toast" id="toast">
+    <span class="material-icons-round" id="toastIcon">check_circle</span>
+    <span id="toastMessage"></span>
+  </div>
+
+  <header class="header">
+    <h1>
+      <span class="material-icons-round">admin_panel_settings</span>
+      ダッシュボード管理
+    </h1>
+    <a class="header-link" href="?page=index" target="_blank">
+      <span class="material-icons-round" style="font-size:14px;vertical-align:middle;">open_in_new</span>
+      児童用画面を開く
+    </a>
+  </header>
+
+  <nav class="tab-bar">
+    <div class="tab-item active" data-tab="timetable" onclick="switchTab('timetable')">
+      <span class="material-icons-round">calendar_today</span>時間割
+    </div>
+    <div class="tab-item" data-tab="homework" onclick="switchTab('homework')">
+      <span class="material-icons-round">assignment</span>宿題
+    </div>
+    <div class="tab-item" data-tab="announcements" onclick="switchTab('announcements')">
+      <span class="material-icons-round">campaign</span>連絡
+    </div>
+    <div class="tab-item" data-tab="students" onclick="switchTab('students')">
+      <span class="material-icons-round">people</span>児童
+    </div>
+    <div class="tab-item" data-tab="submissions" onclick="switchTab('submissions')">
+      <span class="material-icons-round">fact_check</span>提出状況
+    </div>
+    <div class="tab-item" data-tab="links" onclick="switchTab('links')">
+      <span class="material-icons-round">link</span>リンク
+    </div>
+  </nav>
+
+  <div class="content">
+
+    <!-- ==================== 時間割タブ ==================== -->
+    <div class="tab-panel active" id="panel-timetable">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">
+            <span class="material-icons-round" style="color:var(--primary);">edit_calendar</span>
+            週間時間割の編集
+          </span>
+          <button class="btn btn-primary btn-sm" onclick="saveTimetable()">
+            <span class="material-icons-round" style="font-size:16px;">save</span> 保存
+          </button>
+        </div>
+        <div class="card-body">
+          <div class="table-container">
+            <table class="timetable-edit-table" id="timetableTable">
+              <thead>
+                <tr>
+                  <th></th>
+                  <th>1時間目</th>
+                  <th>2時間目</th>
+                  <th>3時間目</th>
+                  <th>4時間目</th>
+                  <th>5時間目</th>
+                  <th>6時間目</th>
+                </tr>
+              </thead>
+              <tbody id="timetableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 宿題タブ ==================== -->
+    <div class="tab-panel" id="panel-homework">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">
+            <span class="material-icons-round" style="color:var(--accent-orange);">add_circle</span>
+            宿題を追加
+          </span>
+        </div>
+        <div class="card-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">教科</label>
+              <select class="form-select" id="hwSubject">
+                <option value="国語">国語</option>
+                <option value="算数">算数</option>
+                <option value="理科">理科</option>
+                <option value="社会">社会</option>
+                <option value="英語">英語</option>
+                <option value="外国語">外国語</option>
+                <option value="体育">体育</option>
+                <option value="音楽">音楽</option>
+                <option value="図工">図工</option>
+                <option value="道徳">道徳</option>
+                <option value="書写">書写</option>
+                <option value="家庭科">家庭科</option>
+                <option value="総合">総合</option>
+                <option value="その他">その他</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">提出期限</label>
+              <input type="date" class="form-input" id="hwDeadline">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">内容</label>
+            <input type="text" class="form-input" id="hwContent" placeholder="例：漢字ドリル P.25〜P.28">
+          </div>
+          <button class="btn btn-primary" onclick="addHomework()">
+            <span class="material-icons-round" style="font-size:18px;">add</span> 追加する
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">
+            <span class="material-icons-round" style="color:var(--accent-orange);">list</span>
+            登録済み宿題
+          </span>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>教科</th>
+                <th>内容</th>
+                <th>期限</th>
+                <th>状態</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="homeworkList"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 連絡事項タブ ==================== -->
+    <div class="tab-panel" id="panel-announcements">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">
+            <span class="material-icons-round" style="color:var(--accent-pink);">add_circle</span>
+            連絡を追加
+          </span>
+        </div>
+        <div class="card-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">カテゴリ</label>
+              <select class="form-select" id="annCategory">
+                <option value="お知らせ">お知らせ</option>
+                <option value="重要">重要</option>
+                <option value="行事">行事</option>
+                <option value="その他">その他</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">タイトル</label>
+              <input type="text" class="form-input" id="annTitle" placeholder="例：遠足について">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">内容</label>
+            <textarea class="form-textarea" id="annContent" placeholder="連絡の詳細を入力してください"></textarea>
+          </div>
+          <button class="btn btn-primary" onclick="addAnnouncement()">
+            <span class="material-icons-round" style="font-size:18px;">add</span> 追加する
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">
+            <span class="material-icons-round" style="color:var(--accent-pink);">list</span>
+            登録済み連絡
+          </span>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>カテゴリ</th>
+                <th>タイトル</th>
+                <th>内容</th>
+                <th>日付</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="announcementList"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 児童名簿タブ ==================== -->
+    <div class="tab-panel" id="panel-students">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">
+            <span class="material-icons-round" style="color:var(--accent-green);">person_add</span>
+            児童を追加
+          </span>
+        </div>
+        <div class="card-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">出席番号</label>
+              <input type="number" class="form-input" id="studentNumber" placeholder="1" min="1">
+            </div>
+            <div class="form-group">
+              <label class="form-label">名前</label>
+              <input type="text" class="form-input" id="studentName" placeholder="名前を入力">
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="addStudent()">
+            <span class="material-icons-round" style="font-size:18px;">add</span> 追加する
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">
+            <span class="material-icons-round" style="color:var(--accent-green);">people</span>
+            児童一覧
+          </span>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>出席番号</th>
+                <th>名前</th>
+              </tr>
+            </thead>
+            <tbody id="studentList"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 提出状況タブ ==================== -->
+    <div class="tab-panel" id="panel-submissions">
+      <div class="submission-summary" id="submissionSummary"></div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">
+            <span class="material-icons-round" style="color:var(--secondary);">fact_check</span>
+            提出記録一覧
+          </span>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>宿題ID</th>
+                <th>児童名</th>
+                <th>提出日時</th>
+              </tr>
+            </thead>
+            <tbody id="submissionList"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== リンク設定タブ ==================== -->
+    <div class="tab-panel" id="panel-links">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">
+            <span class="material-icons-round" style="color:var(--primary);">link</span>
+            外部アプリリンク設定
+          </span>
+          <button class="btn btn-primary btn-sm" onclick="saveLinks()">
+            <span class="material-icons-round" style="font-size:16px;">save</span> 保存
+          </button>
+        </div>
+        <div class="card-body">
+          <p style="font-size:12px;color:var(--text-mid);margin-bottom:12px;">
+            児童用ダッシュボードに表示するリンクボタンを設定します。
+            アイコン名は <a href="https://fonts.google.com/icons" target="_blank">Material Icons</a> から選べます。
+          </p>
+          <div id="linksList"></div>
+          <button class="btn btn-sm" style="background:#F0F0F5;color:var(--text-mid);margin-top:10px;" onclick="addLinkRow()">
+            <span class="material-icons-round" style="font-size:16px;">add</span> リンクを追加
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // ==================== グローバル変数 ====================
+    var adminData = null;
+    var linksData = [];
+
+    // ==================== 初期化 ====================
+    window.addEventListener('DOMContentLoaded', function() {
+      loadAdminData();
+      // デフォルトの期限を明日に設定
+      var tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      document.getElementById('hwDeadline').value = formatDateForInput(tomorrow);
+    });
+
+    function loadAdminData() {
+      google.script.run
+        .withSuccessHandler(function(data) {
+          adminData = data;
+          renderTimetableEditor(data.timetable);
+          renderHomeworkList(data.homework);
+          renderAnnouncementList(data.announcements);
+          renderStudentList(data.students);
+          renderSubmissions(data.submissions, data.homework, data.students);
+          renderLinksEditor(data.links);
+        })
+        .withFailureHandler(function(error) {
+          showToast('データの読み込みに失敗しました', 'error');
+        })
+        .getAdminData();
+    }
+
+    // ==================== タブ切り替え ====================
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-item').forEach(function(t) {
+        t.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-panel').forEach(function(p) {
+        p.classList.remove('active');
+      });
+      document.querySelector('[data-tab="' + tabName + '"]').classList.add('active');
+      document.getElementById('panel-' + tabName).classList.add('active');
+    }
+
+    // ==================== 時間割 ====================
+    function renderTimetableEditor(timetable) {
+      var tbody = document.getElementById('timetableBody');
+      var days = ['月', '火', '水', '木', '金'];
+      tbody.innerHTML = '';
+
+      days.forEach(function(day) {
+        var tr = document.createElement('tr');
+        var td = document.createElement('td');
+        td.className = 'day-header';
+        td.textContent = day;
+        tr.appendChild(td);
+
+        var subjects = timetable[day] || ['', '', '', '', '', ''];
+        for (var i = 0; i < 6; i++) {
+          var cell = document.createElement('td');
+          var input = document.createElement('input');
+          input.type = 'text';
+          input.value = subjects[i] || '';
+          input.dataset.day = day;
+          input.dataset.period = i;
+          input.placeholder = '—';
+          cell.appendChild(input);
+          tr.appendChild(cell);
+        }
+        tbody.appendChild(tr);
+      });
+    }
+
+    function saveTimetable() {
+      var data = {};
+      var days = ['月', '火', '水', '木', '金'];
+      var inputs = document.querySelectorAll('#timetableBody input');
+
+      inputs.forEach(function(input) {
+        var day = input.dataset.day;
+        var period = parseInt(input.dataset.period);
+        if (!data[day]) data[day] = ['', '', '', '', '', ''];
+        data[day][period] = input.value.trim();
+      });
+
+      google.script.run
+        .withSuccessHandler(function(result) {
+          showToast(result.message, result.success ? 'success' : 'error');
+        })
+        .withFailureHandler(function(error) {
+          showToast('保存に失敗しました', 'error');
+        })
+        .saveTimetable(data);
+    }
+
+    // ==================== 宿題 ====================
+    function addHomework() {
+      var subject = document.getElementById('hwSubject').value;
+      var content = document.getElementById('hwContent').value.trim();
+      var deadline = document.getElementById('hwDeadline').value;
+
+      if (!content) {
+        showToast('内容を入力してください', 'error');
+        return;
+      }
+      if (!deadline) {
+        showToast('提出期限を設定してください', 'error');
+        return;
+      }
+
+      google.script.run
+        .withSuccessHandler(function(result) {
+          if (result.success) {
+            showToast(result.message, 'success');
+            document.getElementById('hwContent').value = '';
+            loadAdminData();
+          } else {
+            showToast(result.message, 'error');
+          }
+        })
+        .withFailureHandler(function(error) {
+          showToast('追加に失敗しました', 'error');
+        })
+        .addHomework(subject, content, deadline);
+    }
+
+    function renderHomeworkList(homework) {
+      var tbody = document.getElementById('homeworkList');
+      tbody.innerHTML = '';
+
+      if (!homework || homework.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="empty-state">宿題が登録されていません</td></tr>';
+        return;
+      }
+
+      homework.forEach(function(hw) {
+        var tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td><strong>' + escapeHtml(hw.subject) + '</strong></td>' +
+          '<td>' + escapeHtml(hw.content) + '</td>' +
+          '<td>' + escapeHtml(hw.deadline) + '</td>' +
+          '<td><span class="badge ' + (hw.active ? 'badge-active' : 'badge-inactive') + '">' +
+          (hw.active ? '有効' : '無効') + '</span></td>' +
+          '<td>' + (hw.active ?
+            '<button class="btn btn-danger" onclick="deleteHomework(\'' + escapeHtml(hw.id) + '\')">無効化</button>'
+            : '') +
+          '</td>';
+        tbody.appendChild(tr);
+      });
+    }
+
+    function deleteHomework(id) {
+      if (!confirm('この宿題を無効にしますか？')) return;
+
+      google.script.run
+        .withSuccessHandler(function(result) {
+          showToast(result.message, result.success ? 'success' : 'error');
+          if (result.success) loadAdminData();
+        })
+        .deleteHomework(id);
+    }
+
+    // ==================== 連絡事項 ====================
+    function addAnnouncement() {
+      var category = document.getElementById('annCategory').value;
+      var title = document.getElementById('annTitle').value.trim();
+      var content = document.getElementById('annContent').value.trim();
+
+      if (!title) {
+        showToast('タイトルを入力してください', 'error');
+        return;
+      }
+      if (!content) {
+        showToast('内容を入力してください', 'error');
+        return;
+      }
+
+      google.script.run
+        .withSuccessHandler(function(result) {
+          if (result.success) {
+            showToast(result.message, 'success');
+            document.getElementById('annTitle').value = '';
+            document.getElementById('annContent').value = '';
+            loadAdminData();
+          } else {
+            showToast(result.message, 'error');
+          }
+        })
+        .withFailureHandler(function(error) {
+          showToast('追加に失敗しました', 'error');
+        })
+        .addAnnouncement(category, title, content);
+    }
+
+    function renderAnnouncementList(announcements) {
+      var tbody = document.getElementById('announcementList');
+      tbody.innerHTML = '';
+
+      if (!announcements || announcements.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="empty-state">連絡が登録されていません</td></tr>';
+        return;
+      }
+
+      announcements.forEach(function(ann) {
+        var tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td><strong>' + escapeHtml(ann.category) + '</strong></td>' +
+          '<td>' + escapeHtml(ann.title) + '</td>' +
+          '<td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' +
+          escapeHtml(ann.content) + '</td>' +
+          '<td>' + escapeHtml(ann.date) + '</td>' +
+          '<td><button class="btn btn-danger" onclick="deleteAnnouncement(\'' +
+          escapeHtml(ann.id) + '\')">削除</button></td>';
+        tbody.appendChild(tr);
+      });
+    }
+
+    function deleteAnnouncement(id) {
+      if (!confirm('この連絡を削除しますか？')) return;
+
+      google.script.run
+        .withSuccessHandler(function(result) {
+          showToast(result.message, result.success ? 'success' : 'error');
+          if (result.success) loadAdminData();
+        })
+        .deleteAnnouncement(id);
+    }
+
+    // ==================== 児童名簿 ====================
+    function addStudent() {
+      var number = parseInt(document.getElementById('studentNumber').value);
+      var name = document.getElementById('studentName').value.trim();
+
+      if (!number || number < 1) {
+        showToast('出席番号を入力してください', 'error');
+        return;
+      }
+      if (!name) {
+        showToast('名前を入力してください', 'error');
+        return;
+      }
+
+      google.script.run
+        .withSuccessHandler(function(result) {
+          if (result.success) {
+            showToast(result.message, 'success');
+            document.getElementById('studentNumber').value = '';
+            document.getElementById('studentName').value = '';
+            loadAdminData();
+          }
+        })
+        .addStudent(number, name);
+    }
+
+    function renderStudentList(students) {
+      var tbody = document.getElementById('studentList');
+      tbody.innerHTML = '';
+
+      if (!students || students.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="2" class="empty-state">児童が登録されていません</td></tr>';
+        return;
+      }
+
+      students.forEach(function(s) {
+        var tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td>' + escapeHtml(String(s.number)) + '</td>' +
+          '<td>' + escapeHtml(s.name) + '</td>';
+        tbody.appendChild(tr);
+      });
+    }
+
+    // ==================== 提出状況 ====================
+    function renderSubmissions(submissions, homework, students) {
+      // サマリー
+      var summaryDiv = document.getElementById('submissionSummary');
+      var hwCount = homework ? homework.filter(function(h) { return h.active; }).length : 0;
+      var subCount = submissions ? submissions.length : 0;
+      var stuCount = students ? students.length : 0;
+
+      summaryDiv.innerHTML =
+        '<div class="summary-card summary-hw">' +
+        '<div class="number">' + hwCount + '</div>' +
+        '<div class="label">有効な宿題</div>' +
+        '</div>' +
+        '<div class="summary-card summary-submitted">' +
+        '<div class="number">' + subCount + '</div>' +
+        '<div class="label">提出件数</div>' +
+        '</div>' +
+        '<div class="summary-card summary-students">' +
+        '<div class="number">' + stuCount + '</div>' +
+        '<div class="label">登録児童数</div>' +
+        '</div>';
+
+      // 一覧
+      var tbody = document.getElementById('submissionList');
+      tbody.innerHTML = '';
+
+      if (!submissions || submissions.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="3" class="empty-state">提出記録はまだありません</td></tr>';
+        return;
+      }
+
+      submissions.forEach(function(sub) {
+        var tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td>' + escapeHtml(sub.homeworkId) + '</td>' +
+          '<td>' + escapeHtml(sub.studentName) + '</td>' +
+          '<td>' + escapeHtml(sub.timestamp) + '</td>';
+        tbody.appendChild(tr);
+      });
+    }
+
+    // ==================== リンク設定 ====================
+    function renderLinksEditor(links) {
+      linksData = links || [];
+      var container = document.getElementById('linksList');
+      container.innerHTML = '';
+
+      linksData.forEach(function(link, index) {
+        var div = document.createElement('div');
+        div.className = 'link-item';
+        div.innerHTML =
+          '<input type="text" placeholder="リンク名" value="' + escapeAttr(link.name) + '" data-index="' + index + '" data-field="name">' +
+          '<input type="text" placeholder="URL" value="' + escapeAttr(link.url) + '" data-index="' + index + '" data-field="url">' +
+          '<input type="text" placeholder="アイコン" value="' + escapeAttr(link.icon) + '" data-index="' + index + '" data-field="icon">' +
+          '<input type="text" placeholder="説明" value="' + escapeAttr(link.description) + '" data-index="' + index + '" data-field="description">' +
+          '<button class="btn btn-danger" onclick="removeLinkRow(' + index + ')">削除</button>';
+        container.appendChild(div);
+      });
+    }
+
+    function addLinkRow() {
+      linksData.push({ name: '', url: '', icon: 'link', description: '' });
+      renderLinksEditor(linksData);
+    }
+
+    function removeLinkRow(index) {
+      linksData.splice(index, 1);
+      renderLinksEditor(linksData);
+    }
+
+    function saveLinks() {
+      var inputs = document.querySelectorAll('#linksList input');
+      var links = [];
+      var currentLink = {};
+
+      inputs.forEach(function(input) {
+        var index = parseInt(input.dataset.index);
+        var field = input.dataset.field;
+
+        if (!links[index]) links[index] = {};
+        links[index][field] = input.value.trim();
+      });
+
+      // 空の行を除去
+      links = links.filter(function(l) { return l && l.name && l.url; });
+
+      google.script.run
+        .withSuccessHandler(function(result) {
+          showToast(result.message, result.success ? 'success' : 'error');
+        })
+        .withFailureHandler(function(error) {
+          showToast('保存に失敗しました', 'error');
+        })
+        .saveAppLinks(links);
+    }
+
+    // ==================== ユーティリティ ====================
+    function showToast(message, type) {
+      var toast = document.getElementById('toast');
+      var icon = document.getElementById('toastIcon');
+      var msg = document.getElementById('toastMessage');
+
+      toast.className = 'toast ' + (type || '');
+      icon.textContent = type === 'error' ? 'error' : 'check_circle';
+      msg.textContent = message;
+
+      toast.classList.add('show');
+      setTimeout(function() {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      var div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function escapeAttr(text) {
+      if (!text) return '';
+      return text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function formatDateForInput(date) {
+      var y = date.getFullYear();
+      var m = String(date.getMonth() + 1).padStart(2, '0');
+      var d = String(date.getDate()).padStart(2, '0');
+      return y + '-' + m + '-' + d;
+    }
+  </script>
+
+</body>
+</html>

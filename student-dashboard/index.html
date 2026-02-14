@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>わたしのダッシュボード</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+  <style>
+    /* ==================== リセット・基本設定 ==================== */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #6C5CE7;
+      --primary-light: #A29BFE;
+      --secondary: #00CEC9;
+      --accent-pink: #FD79A8;
+      --accent-orange: #FDCB6E;
+      --accent-green: #00B894;
+      --accent-blue: #74B9FF;
+      --accent-red: #FF7675;
+      --bg-main: #F8F9FE;
+      --bg-card: #FFFFFF;
+      --text-dark: #2D3436;
+      --text-mid: #636E72;
+      --text-light: #B2BEC3;
+      --shadow-sm: 0 2px 8px rgba(108, 92, 231, 0.08);
+      --shadow-md: 0 4px 16px rgba(108, 92, 231, 0.12);
+      --shadow-lg: 0 8px 32px rgba(108, 92, 231, 0.16);
+      --radius-sm: 12px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-xl: 32px;
+    }
+
+    body {
+      font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
+      background: var(--bg-main);
+      color: var(--text-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ==================== 背景デコレーション ==================== */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -120px;
+      right: -120px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(162, 155, 254, 0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: -80px;
+      left: -80px;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(0, 206, 201, 0.12) 0%, transparent 70%);
+      border-radius: 50%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ==================== ヘッダー ==================== */
+    .header {
+      background: linear-gradient(135deg, var(--primary) 0%, #A29BFE 50%, #74B9FF 100%);
+      padding: 24px 20px 32px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 160px;
+      height: 160px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+    }
+
+    .header::after {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      left: 30%;
+      width: 100px;
+      height: 100px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 50%;
+    }
+
+    .header-content {
+      position: relative;
+      z-index: 1;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .greeting {
+      font-size: 14px;
+      opacity: 0.9;
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+
+    .date-display {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .date-display .day-of-week {
+      font-size: 16px;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 2px 12px;
+      border-radius: 20px;
+      font-weight: 700;
+    }
+
+    .student-selector {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .student-selector select {
+      background: rgba(255, 255, 255, 0.2);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      outline: none;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+      padding-right: 28px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='white' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+    }
+
+    .student-selector select option {
+      color: var(--text-dark);
+      background: white;
+    }
+
+    .student-selector label {
+      font-size: 13px;
+      opacity: 0.85;
+    }
+
+    /* ==================== メインコンテンツ ==================== */
+    .main-content {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 0 16px 32px;
+      position: relative;
+      z-index: 1;
+      margin-top: -12px;
+    }
+
+    /* ==================== セクション共通 ==================== */
+    .section {
+      margin-bottom: 20px;
+      animation: fadeInUp 0.5s ease-out both;
+    }
+
+    .section:nth-child(1) { animation-delay: 0.1s; }
+    .section:nth-child(2) { animation-delay: 0.2s; }
+    .section:nth-child(3) { animation-delay: 0.3s; }
+    .section:nth-child(4) { animation-delay: 0.4s; }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding: 0 4px;
+    }
+
+    .section-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 20px;
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ==================== 時間割セクション ==================== */
+    .timetable-icon { background: linear-gradient(135deg, #6C5CE7, #A29BFE); }
+
+    .timetable-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+      gap: 0;
+    }
+
+    .period-card {
+      padding: 14px 8px;
+      text-align: center;
+      border-right: 1px solid #F0F0F5;
+      border-bottom: 1px solid #F0F0F5;
+      transition: background 0.2s;
+    }
+
+    .period-card:hover {
+      background: #F8F7FF;
+    }
+
+    .period-number {
+      font-size: 11px;
+      color: var(--text-light);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .period-subject {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.3;
+    }
+
+    .subject-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin: 0 auto 6px;
+    }
+
+    .no-class-message {
+      padding: 24px;
+      text-align: center;
+      color: var(--text-light);
+      font-size: 14px;
+    }
+
+    .no-class-message .material-icons-round {
+      font-size: 40px;
+      display: block;
+      margin-bottom: 8px;
+      opacity: 0.5;
+    }
+
+    /* ==================== 宿題セクション ==================== */
+    .homework-icon { background: linear-gradient(135deg, #E8734A, #FDCB6E); }
+
+    .homework-item {
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid #F0F0F5;
+      transition: background 0.2s;
+    }
+
+    .homework-item:last-child {
+      border-bottom: none;
+    }
+
+    .homework-item:hover {
+      background: #FFFBF5;
+    }
+
+    .homework-subject-badge {
+      min-width: 48px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .homework-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .homework-content {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-dark);
+      line-height: 1.4;
+    }
+
+    .homework-deadline {
+      font-size: 11px;
+      color: var(--text-mid);
+      margin-top: 2px;
+    }
+
+    .submit-btn {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 20px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .submit-btn.not-submitted {
+      background: linear-gradient(135deg, var(--accent-green), #55EFC4);
+      color: white;
+      box-shadow: 0 2px 8px rgba(0, 184, 148, 0.3);
+    }
+
+    .submit-btn.not-submitted:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(0, 184, 148, 0.4);
+    }
+
+    .submit-btn.not-submitted:active {
+      transform: scale(0.95);
+    }
+
+    .submit-btn.submitted {
+      background: #F0F0F5;
+      color: var(--accent-green);
+      cursor: default;
+    }
+
+    .submit-btn .material-icons-round {
+      font-size: 16px;
+      vertical-align: middle;
+      margin-right: 2px;
+    }
+
+    .no-homework-message {
+      padding: 24px;
+      text-align: center;
+      color: var(--text-light);
+      font-size: 14px;
+    }
+
+    .no-homework-message .material-icons-round {
+      font-size: 40px;
+      display: block;
+      margin-bottom: 8px;
+      color: var(--accent-green);
+      opacity: 0.6;
+    }
+
+    /* ==================== アクションボタン ==================== */
+    .action-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .action-btn {
+      background: var(--bg-card);
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s ease;
+      text-decoration: none;
+      color: var(--text-dark);
+      font-family: inherit;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .action-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .action-btn:active {
+      transform: translateY(-2px);
+    }
+
+    .action-btn-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 28px;
+    }
+
+    .action-btn-label {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .action-btn-desc {
+      font-size: 11px;
+      color: var(--text-mid);
+      line-height: 1.3;
+    }
+
+    .action-btn.diary::before { background: linear-gradient(135deg, #FD79A8, #FDCB6E); }
+    .action-btn.diary .action-btn-icon { background: linear-gradient(135deg, #FD79A8, #FDCB6E); }
+
+    .action-btn.reflection::before { background: linear-gradient(135deg, #00CEC9, #74B9FF); }
+    .action-btn.reflection .action-btn-icon { background: linear-gradient(135deg, #00CEC9, #74B9FF); }
+
+    .action-btn.custom::before { background: linear-gradient(135deg, #A29BFE, #6C5CE7); }
+    .action-btn.custom .action-btn-icon { background: linear-gradient(135deg, #A29BFE, #6C5CE7); }
+
+    /* ==================== 連絡事項セクション ==================== */
+    .announcement-icon { background: linear-gradient(135deg, #FD79A8, #E84393); }
+
+    .announcement-item {
+      padding: 14px 16px;
+      border-bottom: 1px solid #F0F0F5;
+    }
+
+    .announcement-item:last-child {
+      border-bottom: none;
+    }
+
+    .announcement-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .announcement-category {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 10px;
+      color: white;
+    }
+
+    .category-important { background: var(--accent-red); }
+    .category-event { background: var(--accent-blue); }
+    .category-info { background: var(--accent-green); }
+    .category-other { background: var(--text-light); }
+
+    .announcement-date {
+      font-size: 11px;
+      color: var(--text-light);
+    }
+
+    .announcement-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .announcement-content {
+      font-size: 13px;
+      color: var(--text-mid);
+      line-height: 1.5;
+    }
+
+    .no-announcement-message {
+      padding: 24px;
+      text-align: center;
+      color: var(--text-light);
+      font-size: 14px;
+    }
+
+    /* ==================== ローディング ==================== */
+    .loading-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--bg-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease;
+    }
+
+    .loading-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .loading-spinner {
+      width: 48px;
+      height: 48px;
+      border: 4px solid #F0F0F5;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loading-text {
+      margin-top: 16px;
+      font-size: 14px;
+      color: var(--text-mid);
+      font-weight: 500;
+    }
+
+    /* ==================== トースト通知 ==================== */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--text-dark);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 500;
+      z-index: 10000;
+      transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast.success { background: var(--accent-green); }
+    .toast.error { background: var(--accent-red); }
+
+    /* ==================== 教科カラー ==================== */
+    .subject-color-国語 { background: #FF6B6B; }
+    .subject-color-算数 { background: #4ECDC4; }
+    .subject-color-数学 { background: #4ECDC4; }
+    .subject-color-理科 { background: #45B7D1; }
+    .subject-color-社会 { background: #96CEB4; }
+    .subject-color-英語 { background: #FFEAA7; color: #856404; }
+    .subject-color-外国語 { background: #FFEAA7; color: #856404; }
+    .subject-color-体育 { background: #DDA0DD; }
+    .subject-color-音楽 { background: #FFB347; }
+    .subject-color-図工 { background: #87CEEB; }
+    .subject-color-図画工作 { background: #87CEEB; }
+    .subject-color-道徳 { background: #C9B1FF; }
+    .subject-color-学活 { background: #FFB6C1; }
+    .subject-color-学級活動 { background: #FFB6C1; }
+    .subject-color-総合 { background: #98FB98; color: #2D6A2E; }
+    .subject-color-書写 { background: #DEB887; }
+    .subject-color-家庭 { background: #F0E68C; color: #856404; }
+    .subject-color-家庭科 { background: #F0E68C; color: #856404; }
+    .subject-color-生活 { background: #FFD1DC; }
+    .subject-color-default { background: #B2BEC3; }
+
+    .subject-dot-国語 { background: #FF6B6B; }
+    .subject-dot-算数 { background: #4ECDC4; }
+    .subject-dot-数学 { background: #4ECDC4; }
+    .subject-dot-理科 { background: #45B7D1; }
+    .subject-dot-社会 { background: #96CEB4; }
+    .subject-dot-英語 { background: #FFEAA7; }
+    .subject-dot-外国語 { background: #FFEAA7; }
+    .subject-dot-体育 { background: #DDA0DD; }
+    .subject-dot-音楽 { background: #FFB347; }
+    .subject-dot-図工 { background: #87CEEB; }
+    .subject-dot-図画工作 { background: #87CEEB; }
+    .subject-dot-道徳 { background: #C9B1FF; }
+    .subject-dot-学活 { background: #FFB6C1; }
+    .subject-dot-学級活動 { background: #FFB6C1; }
+    .subject-dot-総合 { background: #98FB98; }
+    .subject-dot-書写 { background: #DEB887; }
+    .subject-dot-家庭 { background: #F0E68C; }
+    .subject-dot-家庭科 { background: #F0E68C; }
+    .subject-dot-生活 { background: #FFD1DC; }
+    .subject-dot-default { background: #B2BEC3; }
+
+    /* ==================== レスポンシブ ==================== */
+    @media (max-width: 400px) {
+      .date-display { font-size: 20px; }
+      .action-buttons { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .action-btn { padding: 16px 12px; }
+      .action-btn-icon { width: 44px; height: 44px; font-size: 24px; }
+      .timetable-grid { grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); }
+    }
+
+    /* ==================== 確認モーダル ==================== */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      padding: 20px;
+    }
+
+    .modal-overlay.show {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal-box {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      max-width: 340px;
+      width: 100%;
+      text-align: center;
+      transform: scale(0.9);
+      transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-overlay.show .modal-box {
+      transform: scale(1);
+    }
+
+    .modal-icon {
+      font-size: 48px;
+      color: var(--accent-green);
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .modal-message {
+      font-size: 14px;
+      color: var(--text-mid);
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .modal-btn {
+      padding: 10px 24px;
+      border: none;
+      border-radius: 20px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .modal-btn.confirm {
+      background: linear-gradient(135deg, var(--accent-green), #55EFC4);
+      color: white;
+    }
+
+    .modal-btn.cancel {
+      background: #F0F0F5;
+      color: var(--text-mid);
+    }
+
+    .modal-btn:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ローディング画面 -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">よみこみ中...</div>
+  </div>
+
+  <!-- トースト通知 -->
+  <div class="toast" id="toast">
+    <span class="material-icons-round" id="toastIcon">check_circle</span>
+    <span id="toastMessage"></span>
+  </div>
+
+  <!-- 確認モーダル -->
+  <div class="modal-overlay" id="confirmModal">
+    <div class="modal-box">
+      <span class="material-icons-round modal-icon">task_alt</span>
+      <div class="modal-title" id="modalTitle">提出しますか？</div>
+      <div class="modal-message" id="modalMessage"></div>
+      <div class="modal-actions">
+        <button class="modal-btn cancel" onclick="closeModal()">もどる</button>
+        <button class="modal-btn confirm" id="modalConfirmBtn">提出する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ヘッダー -->
+  <header class="header">
+    <div class="header-content">
+      <div class="greeting" id="greeting">おはようございます</div>
+      <div class="date-display">
+        <span id="dateText"></span>
+        <span class="day-of-week" id="dayOfWeek"></span>
+      </div>
+      <div class="student-selector">
+        <label>なまえ：</label>
+        <select id="studentSelect" onchange="onStudentChange()">
+          <option value="">えらんでね</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- メインコンテンツ -->
+  <main class="main-content">
+
+    <!-- 時間割 -->
+    <section class="section">
+      <div class="section-header">
+        <div class="section-icon timetable-icon">
+          <span class="material-icons-round">calendar_today</span>
+        </div>
+        <h2 class="section-title">きょうの時間割</h2>
+      </div>
+      <div class="card">
+        <div id="timetableContent" class="timetable-grid"></div>
+      </div>
+    </section>
+
+    <!-- 宿題 -->
+    <section class="section">
+      <div class="section-header">
+        <div class="section-icon homework-icon">
+          <span class="material-icons-round">assignment</span>
+        </div>
+        <h2 class="section-title">しゅくだい</h2>
+      </div>
+      <div class="card">
+        <div id="homeworkContent"></div>
+      </div>
+    </section>
+
+    <!-- アクションボタン -->
+    <section class="section">
+      <div class="section-header">
+        <div class="section-icon" style="background: linear-gradient(135deg, #00CEC9, #74B9FF);">
+          <span class="material-icons-round">apps</span>
+        </div>
+        <h2 class="section-title">べんりボタン</h2>
+      </div>
+      <div class="action-buttons" id="actionButtons"></div>
+    </section>
+
+    <!-- 連絡事項 -->
+    <section class="section">
+      <div class="section-header">
+        <div class="section-icon announcement-icon">
+          <span class="material-icons-round">campaign</span>
+        </div>
+        <h2 class="section-title">おしらせ</h2>
+      </div>
+      <div class="card">
+        <div id="announcementContent"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ==================== グローバル変数 ====================
+    let dashboardData = null;
+    let selectedStudent = '';
+
+    // ==================== 初期化 ====================
+    window.addEventListener('DOMContentLoaded', function () {
+      updateGreeting();
+      updateDate();
+      loadDashboard();
+    });
+
+    function updateGreeting() {
+      const hour = new Date().getHours();
+      const el = document.getElementById('greeting');
+      if (hour < 10) {
+        el.textContent = 'おはようございます';
+      } else if (hour < 15) {
+        el.textContent = 'こんにちは';
+      } else {
+        el.textContent = 'おつかれさまです';
+      }
+    }
+
+    function updateDate() {
+      const now = new Date();
+      const dayNames = ['日', '月', '火', '水', '木', '金', '土'];
+      document.getElementById('dateText').textContent =
+        now.getFullYear() + '年' + (now.getMonth() + 1) + '月' + now.getDate() + '日';
+      document.getElementById('dayOfWeek').textContent = dayNames[now.getDay()] + 'ようび';
+    }
+
+    // ==================== データ読み込み ====================
+    function loadDashboard() {
+      showLoading(true);
+
+      google.script.run
+        .withSuccessHandler(function (data) {
+          dashboardData = data;
+          renderStudentSelector(data.students);
+          renderTimetable(data.timetable);
+          renderHomework(data.homework, data.submissions);
+          renderActionButtons(data.links);
+          renderAnnouncements(data.announcements);
+          showLoading(false);
+        })
+        .withFailureHandler(function (error) {
+          console.error('データの読み込みに失敗しました:', error);
+          showLoading(false);
+          showToast('データの読み込みに失敗しました', 'error');
+        })
+        .getDashboardData(selectedStudent);
+    }
+
+    function onStudentChange() {
+      const select = document.getElementById('studentSelect');
+      selectedStudent = select.value;
+      localStorage.setItem('selectedStudent', selectedStudent);
+
+      if (selectedStudent && dashboardData) {
+        // 提出状況を再読み込み
+        google.script.run
+          .withSuccessHandler(function (submissions) {
+            dashboardData.submissions = submissions;
+            renderHomework(dashboardData.homework, submissions);
+          })
+          .getSubmissionStatus(selectedStudent);
+      }
+    }
+
+    // ==================== 児童セレクタ ====================
+    function renderStudentSelector(students) {
+      const select = document.getElementById('studentSelect');
+      const saved = localStorage.getItem('selectedStudent');
+
+      students.forEach(function (s) {
+        const option = document.createElement('option');
+        option.value = s.name;
+        option.textContent = s.number + '番 ' + s.name;
+        if (saved === s.name) {
+          option.selected = true;
+          selectedStudent = s.name;
+        }
+        select.appendChild(option);
+      });
+
+      if (selectedStudent) {
+        onStudentChange();
+      }
+    }
+
+    // ==================== 時間割レンダリング ====================
+    function renderTimetable(timetable) {
+      const container = document.getElementById('timetableContent');
+
+      if (!timetable || timetable.length === 0) {
+        container.innerHTML =
+          '<div class="no-class-message">' +
+          '<span class="material-icons-round">weekend</span>' +
+          'きょうはおやすみです' +
+          '</div>';
+        container.className = '';
+        return;
+      }
+
+      container.className = 'timetable-grid';
+      container.innerHTML = '';
+
+      timetable.forEach(function (item) {
+        var dotClass = 'subject-dot subject-dot-' + item.subject;
+        if (!document.querySelector('style').textContent.includes('subject-dot-' + item.subject)) {
+          dotClass = 'subject-dot subject-dot-default';
+        }
+
+        var card = document.createElement('div');
+        card.className = 'period-card';
+        card.innerHTML =
+          '<div class="period-number">' + item.period + '時間目</div>' +
+          '<div class="subject-dot ' + getSubjectDotClass(item.subject) + '"></div>' +
+          '<div class="period-subject">' + escapeHtml(item.subject) + '</div>';
+        container.appendChild(card);
+      });
+    }
+
+    function getSubjectDotClass(subject) {
+      var knownSubjects = [
+        '国語', '算数', '数学', '理科', '社会', '英語', '外国語',
+        '体育', '音楽', '図工', '図画工作', '道徳', '学活', '学級活動',
+        '総合', '書写', '家庭', '家庭科', '生活'
+      ];
+      return knownSubjects.indexOf(subject) >= 0
+        ? 'subject-dot-' + subject
+        : 'subject-dot-default';
+    }
+
+    function getSubjectColorClass(subject) {
+      var knownSubjects = [
+        '国語', '算数', '数学', '理科', '社会', '英語', '外国語',
+        '体育', '音楽', '図工', '図画工作', '道徳', '学活', '学級活動',
+        '総合', '書写', '家庭', '家庭科', '生活'
+      ];
+      return knownSubjects.indexOf(subject) >= 0
+        ? 'subject-color-' + subject
+        : 'subject-color-default';
+    }
+
+    // ==================== 宿題レンダリング ====================
+    function renderHomework(homework, submissions) {
+      var container = document.getElementById('homeworkContent');
+
+      if (!homework || homework.length === 0) {
+        container.innerHTML =
+          '<div class="no-homework-message">' +
+          '<span class="material-icons-round">celebration</span>' +
+          'しゅくだいはありません' +
+          '</div>';
+        return;
+      }
+
+      container.innerHTML = '';
+
+      homework.forEach(function (hw) {
+        var isSubmitted = submissions && submissions[hw.id];
+        var item = document.createElement('div');
+        item.className = 'homework-item';
+
+        var btnHtml;
+        if (isSubmitted) {
+          btnHtml =
+            '<button class="submit-btn submitted" disabled>' +
+            '<span class="material-icons-round">check_circle</span> 提出ずみ' +
+            '</button>';
+        } else {
+          btnHtml =
+            '<button class="submit-btn not-submitted" onclick="confirmSubmit(\'' +
+            escapeHtml(hw.id) + '\', \'' + escapeHtml(hw.subject) + '\', \'' +
+            escapeHtml(hw.content) + '\')">' +
+            '<span class="material-icons-round">upload</span> 提出' +
+            '</button>';
+        }
+
+        item.innerHTML =
+          '<div class="homework-subject-badge ' + getSubjectColorClass(hw.subject) + '">' +
+          escapeHtml(hw.subject) +
+          '</div>' +
+          '<div class="homework-info">' +
+          '<div class="homework-content">' + escapeHtml(hw.content) + '</div>' +
+          '<div class="homework-deadline">きげん: ' + escapeHtml(hw.deadline) + '</div>' +
+          '</div>' +
+          btnHtml;
+
+        container.appendChild(item);
+      });
+    }
+
+    // ==================== 提出処理 ====================
+    function confirmSubmit(homeworkId, subject, content) {
+      if (!selectedStudent) {
+        showToast('まず なまえ をえらんでね', 'error');
+        return;
+      }
+
+      var modal = document.getElementById('confirmModal');
+      document.getElementById('modalTitle').textContent = 'しゅくだいを提出しますか？';
+      document.getElementById('modalMessage').textContent =
+        '【' + subject + '】 ' + content;
+
+      var confirmBtn = document.getElementById('modalConfirmBtn');
+      confirmBtn.onclick = function () {
+        closeModal();
+        doSubmit(homeworkId);
+      };
+
+      modal.classList.add('show');
+    }
+
+    function closeModal() {
+      document.getElementById('confirmModal').classList.remove('show');
+    }
+
+    function doSubmit(homeworkId) {
+      google.script.run
+        .withSuccessHandler(function (result) {
+          if (result.success) {
+            showToast('提出しました！', 'success');
+            // 提出状況を更新
+            if (!dashboardData.submissions) dashboardData.submissions = {};
+            dashboardData.submissions[homeworkId] = { timestamp: result.timestamp };
+            renderHomework(dashboardData.homework, dashboardData.submissions);
+          } else {
+            showToast(result.message, 'error');
+          }
+        })
+        .withFailureHandler(function (error) {
+          showToast('エラーが発生しました', 'error');
+        })
+        .submitHomework(homeworkId, selectedStudent);
+    }
+
+    // ==================== アクションボタンレンダリング ====================
+    function renderActionButtons(links) {
+      var container = document.getElementById('actionButtons');
+      container.innerHTML = '';
+
+      if (!links || links.length === 0) return;
+
+      var btnClasses = ['diary', 'reflection', 'custom', 'custom'];
+
+      links.forEach(function (link, index) {
+        var btn = document.createElement('a');
+        btn.className = 'action-btn ' + (btnClasses[index] || 'custom');
+        btn.href = link.url;
+        btn.target = '_blank';
+        btn.rel = 'noopener noreferrer';
+
+        btn.innerHTML =
+          '<div class="action-btn-icon">' +
+          '<span class="material-icons-round">' + escapeHtml(link.icon) + '</span>' +
+          '</div>' +
+          '<div class="action-btn-label">' + escapeHtml(link.name) + '</div>' +
+          '<div class="action-btn-desc">' + escapeHtml(link.description) + '</div>';
+
+        container.appendChild(btn);
+      });
+    }
+
+    // ==================== 連絡事項レンダリング ====================
+    function renderAnnouncements(announcements) {
+      var container = document.getElementById('announcementContent');
+
+      if (!announcements || announcements.length === 0) {
+        container.innerHTML =
+          '<div class="no-announcement-message">' +
+          'おしらせはありません' +
+          '</div>';
+        return;
+      }
+
+      container.innerHTML = '';
+
+      announcements.forEach(function (ann) {
+        var categoryClass = getCategoryClass(ann.category);
+        var item = document.createElement('div');
+        item.className = 'announcement-item';
+
+        item.innerHTML =
+          '<div class="announcement-header">' +
+          '<span class="announcement-category ' + categoryClass + '">' +
+          escapeHtml(ann.category) +
+          '</span>' +
+          '<span class="announcement-date">' + escapeHtml(ann.date) + '</span>' +
+          '</div>' +
+          '<div class="announcement-title">' + escapeHtml(ann.title) + '</div>' +
+          '<div class="announcement-content">' + escapeHtml(ann.content) + '</div>';
+
+        container.appendChild(item);
+      });
+    }
+
+    function getCategoryClass(category) {
+      switch (category) {
+        case '重要': return 'category-important';
+        case '行事': return 'category-event';
+        case 'お知らせ': return 'category-info';
+        default: return 'category-other';
+      }
+    }
+
+    // ==================== ユーティリティ ====================
+    function showLoading(show) {
+      var overlay = document.getElementById('loadingOverlay');
+      if (show) {
+        overlay.classList.remove('hidden');
+      } else {
+        overlay.classList.add('hidden');
+      }
+    }
+
+    function showToast(message, type) {
+      var toast = document.getElementById('toast');
+      var icon = document.getElementById('toastIcon');
+      var msg = document.getElementById('toastMessage');
+
+      toast.className = 'toast ' + (type || '');
+      icon.textContent = type === 'error' ? 'error' : 'check_circle';
+      msg.textContent = message;
+
+      toast.classList.add('show');
+      setTimeout(function () {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      var div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+  </script>
+
+</body>
+</html>
