@@ -110,11 +110,58 @@
       margin: 0 auto;
     }
 
+    .header-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
     .greeting {
       font-size: 14px;
       opacity: 0.9;
-      margin-bottom: 4px;
       font-weight: 500;
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .last-updated {
+      font-size: 11px;
+      opacity: 0.7;
+      font-weight: 400;
+    }
+
+    .refresh-btn {
+      width: 32px;
+      height: 32px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      padding: 0;
+      font-size: 18px;
+    }
+
+    .refresh-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: rotate(90deg);
+    }
+
+    .refresh-btn:active {
+      transform: rotate(180deg) scale(0.95);
+    }
+
+    .refresh-btn.spinning .material-icons-round {
+      animation: spin 0.8s linear infinite;
     }
 
     .date-display {
@@ -186,10 +233,13 @@
       animation: fadeInUp 0.5s ease-out both;
     }
 
-    .section:nth-child(1) { animation-delay: 0.1s; }
-    .section:nth-child(2) { animation-delay: 0.2s; }
-    .section:nth-child(3) { animation-delay: 0.3s; }
-    .section:nth-child(4) { animation-delay: 0.4s; }
+    .section:nth-child(1) { animation-delay: 0.05s; }
+    .section:nth-child(2) { animation-delay: 0.1s; }
+    .section:nth-child(3) { animation-delay: 0.15s; }
+    .section:nth-child(4) { animation-delay: 0.2s; }
+    .section:nth-child(5) { animation-delay: 0.25s; }
+    .section:nth-child(6) { animation-delay: 0.3s; }
+    .section:nth-child(7) { animation-delay: 0.35s; }
 
     @keyframes fadeInUp {
       from {
@@ -237,6 +287,33 @@
 
     .card:hover {
       box-shadow: var(--shadow-md);
+    }
+
+    /* ==================== 先生からのメッセージ ==================== */
+    .teacher-message-icon { background: linear-gradient(135deg, #FD79A8, #E8734A); }
+
+    .teacher-message-bubble {
+      background: linear-gradient(135deg, #FFF5F5, #FFF0E6);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin: 12px 14px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-dark);
+      position: relative;
+      border-left: 4px solid #FD79A8;
+    }
+
+    .teacher-message-bubble::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: 24px;
+      width: 0;
+      height: 0;
+      border-left: 8px solid transparent;
+      border-right: 8px solid transparent;
+      border-bottom: 8px solid #FFF5F5;
     }
 
     /* ==================== 時間割セクション ==================== */
@@ -295,8 +372,80 @@
       opacity: 0.5;
     }
 
+    /* ==================== 今日の持ち物セクション ==================== */
+    .today-items-icon { background: linear-gradient(135deg, #E8734A, #FDCB6E); }
+
+    .items-period-row {
+      padding: 10px 16px;
+      border-bottom: 1px solid #F0F0F5;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .items-period-row:last-child {
+      border-bottom: none;
+    }
+
+    .items-period-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-mid);
+      min-width: 60px;
+      flex-shrink: 0;
+    }
+
+    .items-chip {
+      display: inline-block;
+      background: #FFF3E0;
+      color: #E65100;
+      padding: 4px 12px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 600;
+      margin: 3px 4px;
+    }
+
+    .no-items-message {
+      padding: 20px;
+      text-align: center;
+      color: var(--text-light);
+      font-size: 14px;
+    }
+
     /* ==================== 宿題セクション ==================== */
     .homework-icon { background: linear-gradient(135deg, #E8734A, #FDCB6E); }
+
+    .homework-progress {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--text-mid);
+    }
+
+    .progress-bar {
+      width: 60px;
+      height: 6px;
+      background: #F0F0F5;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-green), #55EFC4);
+      border-radius: 3px;
+      transition: width 0.5s ease;
+    }
+
+    .homework-all-done {
+      color: var(--accent-green);
+      font-weight: 700;
+      font-size: 12px;
+    }
 
     .homework-item {
       padding: 14px 16px;
@@ -342,6 +491,23 @@
       font-size: 11px;
       color: var(--text-mid);
       margin-top: 2px;
+    }
+
+    .deadline-urgent {
+      color: var(--accent-red);
+      font-weight: 700;
+    }
+
+    .deadline-overdue {
+      color: var(--text-light);
+      text-decoration: line-through;
+    }
+
+    .overdue-label {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-size: 11px;
+      margin-left: 6px;
     }
 
     .submit-btn {
@@ -397,6 +563,24 @@
       margin-bottom: 8px;
       color: var(--accent-green);
       opacity: 0.6;
+    }
+
+    .name-guide {
+      padding: 14px 16px;
+      background: linear-gradient(135deg, #FFF8E1, #FFF3E0);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #E65100;
+      border-bottom: 1px solid #F0F0F5;
+    }
+
+    .name-guide .material-icons-round {
+      font-size: 22px;
+      color: #FDCB6E;
+      flex-shrink: 0;
     }
 
     /* ==================== アクションボタン ==================== */
@@ -473,6 +657,54 @@
 
     .action-btn.custom::before { background: linear-gradient(135deg, #A29BFE, #6C5CE7); }
     .action-btn.custom .action-btn-icon { background: linear-gradient(135deg, #A29BFE, #6C5CE7); }
+
+    /* ==================== 明日の時間割セクション ==================== */
+    .tomorrow-timetable-icon { background: linear-gradient(135deg, #00CEC9, #74B9FF); }
+
+    .tomorrow-card {
+      background: #FAFBFF;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .tomorrow-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .tomorrow-timetable-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+      gap: 0;
+    }
+
+    .tomorrow-timetable-grid .period-card {
+      background: transparent;
+    }
+
+    .tomorrow-timetable-grid .period-card:hover {
+      background: #F0F0FF;
+    }
+
+    .tomorrow-items-area {
+      border-top: 2px dashed #E8E8F0;
+      padding: 12px 16px;
+    }
+
+    .tomorrow-items-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-mid);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tomorrow-items-title .material-icons-round {
+      font-size: 16px;
+    }
 
     /* ==================== 連絡事項セクション ==================== */
     .announcement-icon { background: linear-gradient(135deg, #FD79A8, #E84393); }
@@ -650,6 +882,7 @@
       .action-btn { padding: 16px 12px; }
       .action-btn-icon { width: 44px; height: 44px; font-size: 24px; }
       .timetable-grid { grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); }
+      .tomorrow-timetable-grid { grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); }
     }
 
     /* ==================== 確認モーダル ==================== */
@@ -772,7 +1005,15 @@
   <!-- ヘッダー -->
   <header class="header">
     <div class="header-content">
-      <div class="greeting" id="greeting">おはようございます</div>
+      <div class="header-top-row">
+        <div class="greeting" id="greeting">おはようございます</div>
+        <div class="header-meta">
+          <span class="last-updated" id="lastUpdated"></span>
+          <button class="refresh-btn" id="refreshBtn" onclick="manualRefresh()" title="てどうこうしん">
+            <span class="material-icons-round">refresh</span>
+          </button>
+        </div>
+      </div>
       <div class="date-display">
         <span id="dateText"></span>
         <span class="day-of-week" id="dayOfWeek"></span>
@@ -789,7 +1030,20 @@
   <!-- メインコンテンツ -->
   <main class="main-content">
 
-    <!-- 時間割 -->
+    <!-- 1. 先生からのメッセージ -->
+    <section class="section" id="teacherMessageSection" style="display: none;">
+      <div class="section-header">
+        <div class="section-icon teacher-message-icon">
+          <span class="material-icons-round">mail</span>
+        </div>
+        <h2 class="section-title">せんせいからのメッセージ</h2>
+      </div>
+      <div class="card">
+        <div class="teacher-message-bubble" id="teacherMessageContent"></div>
+      </div>
+    </section>
+
+    <!-- 2. きょうの時間割 -->
     <section class="section">
       <div class="section-header">
         <div class="section-icon timetable-icon">
@@ -802,20 +1056,34 @@
       </div>
     </section>
 
-    <!-- 宿題 -->
+    <!-- 3. きょうの持ち物 -->
+    <section class="section">
+      <div class="section-header">
+        <div class="section-icon today-items-icon">
+          <span class="material-icons-round">backpack</span>
+        </div>
+        <h2 class="section-title">きょうのもちもの</h2>
+      </div>
+      <div class="card">
+        <div id="todayItemsContent"></div>
+      </div>
+    </section>
+
+    <!-- 4. しゅくだい -->
     <section class="section">
       <div class="section-header">
         <div class="section-icon homework-icon">
           <span class="material-icons-round">assignment</span>
         </div>
         <h2 class="section-title">しゅくだい</h2>
+        <div class="homework-progress" id="homeworkProgress"></div>
       </div>
       <div class="card">
         <div id="homeworkContent"></div>
       </div>
     </section>
 
-    <!-- アクションボタン -->
+    <!-- 5. べんりボタン -->
     <section class="section">
       <div class="section-header">
         <div class="section-icon" style="background: linear-gradient(135deg, #00CEC9, #74B9FF);">
@@ -826,7 +1094,27 @@
       <div class="action-buttons" id="actionButtons"></div>
     </section>
 
-    <!-- 連絡事項 -->
+    <!-- 6. あしたの時間割＋あしたの持ち物 -->
+    <section class="section" id="tomorrowSection" style="display: none;">
+      <div class="section-header">
+        <div class="section-icon tomorrow-timetable-icon">
+          <span class="material-icons-round">event</span>
+        </div>
+        <h2 class="section-title" id="tomorrowTitle">あしたの時間割</h2>
+      </div>
+      <div class="tomorrow-card">
+        <div id="tomorrowTimetableContent" class="tomorrow-timetable-grid"></div>
+        <div class="tomorrow-items-area" id="tomorrowItemsArea" style="display: none;">
+          <div class="tomorrow-items-title">
+            <span class="material-icons-round">backpack</span>
+            あしたのもちもの
+          </div>
+          <div id="tomorrowItemsContent"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. おしらせ -->
     <section class="section">
       <div class="section-header">
         <div class="section-icon announcement-icon">
@@ -843,19 +1131,26 @@
 
   <script>
     // ==================== グローバル変数 ====================
-    let dashboardData = null;
-    let selectedStudent = '';
+    var dashboardData = null;
+    var selectedStudent = '';
+    var isFirstLoad = true;
+    var autoRefreshTimer = null;
 
     // ==================== 初期化 ====================
     window.addEventListener('DOMContentLoaded', function () {
       updateGreeting();
       updateDate();
       loadDashboard();
+
+      // 5分ごとに自動更新
+      autoRefreshTimer = setInterval(function () {
+        loadDashboard();
+      }, 5 * 60 * 1000);
     });
 
     function updateGreeting() {
-      const hour = new Date().getHours();
-      const el = document.getElementById('greeting');
+      var hour = new Date().getHours();
+      var el = document.getElementById('greeting');
       if (hour < 10) {
         el.textContent = 'おはようございます';
       } else if (hour < 15) {
@@ -866,37 +1161,68 @@
     }
 
     function updateDate() {
-      const now = new Date();
-      const dayNames = ['日', '月', '火', '水', '木', '金', '土'];
+      var now = new Date();
+      var dayNames = ['日', '月', '火', '水', '木', '金', '土'];
       document.getElementById('dateText').textContent =
         now.getFullYear() + '年' + (now.getMonth() + 1) + '月' + now.getDate() + '日';
       document.getElementById('dayOfWeek').textContent = dayNames[now.getDay()] + 'ようび';
     }
 
+    function updateLastUpdatedTime() {
+      var now = new Date();
+      var h = ('0' + now.getHours()).slice(-2);
+      var m = ('0' + now.getMinutes()).slice(-2);
+      document.getElementById('lastUpdated').textContent = h + ':' + m + ' 更新';
+    }
+
+    // ==================== 手動更新 ====================
+    function manualRefresh() {
+      var btn = document.getElementById('refreshBtn');
+      btn.classList.add('spinning');
+      loadDashboard();
+      setTimeout(function () {
+        btn.classList.remove('spinning');
+      }, 1000);
+    }
+
     // ==================== データ読み込み ====================
     function loadDashboard() {
-      showLoading(true);
+      // ローディングオーバーレイは初回のみ表示
+      if (isFirstLoad) {
+        showLoading(true);
+      }
 
       google.script.run
         .withSuccessHandler(function (data) {
           dashboardData = data;
           renderStudentSelector(data.students);
+          renderTeacherMessage(data.teacherMessage);
           renderTimetable(data.timetable);
+          renderTodayItems(data.todayItems);
           renderHomework(data.homework, data.submissions);
           renderActionButtons(data.links);
+          renderTomorrowTimetable(data.tomorrowTimetable, data.tomorrowDayOfWeek, data.tomorrowItems);
           renderAnnouncements(data.announcements);
-          showLoading(false);
+          updateLastUpdatedTime();
+
+          if (isFirstLoad) {
+            showLoading(false);
+            isFirstLoad = false;
+          }
         })
         .withFailureHandler(function (error) {
           console.error('データの読み込みに失敗しました:', error);
-          showLoading(false);
+          if (isFirstLoad) {
+            showLoading(false);
+            isFirstLoad = false;
+          }
           showToast('データの読み込みに失敗しました', 'error');
         })
         .getDashboardData(selectedStudent);
     }
 
     function onStudentChange() {
-      const select = document.getElementById('studentSelect');
+      var select = document.getElementById('studentSelect');
       selectedStudent = select.value;
       localStorage.setItem('selectedStudent', selectedStudent);
 
@@ -908,16 +1234,24 @@
             renderHomework(dashboardData.homework, submissions);
           })
           .getSubmissionStatus(selectedStudent);
+      } else {
+        // 名前が未選択の場合は宿題を再描画して案内を表示
+        if (dashboardData) {
+          renderHomework(dashboardData.homework, dashboardData.submissions);
+        }
       }
     }
 
     // ==================== 児童セレクタ ====================
     function renderStudentSelector(students) {
-      const select = document.getElementById('studentSelect');
-      const saved = localStorage.getItem('selectedStudent');
+      var select = document.getElementById('studentSelect');
+      var saved = localStorage.getItem('selectedStudent');
+
+      // 既にオプションが追加済みなら再追加しない
+      if (select.options.length > 1) return;
 
       students.forEach(function (s) {
-        const option = document.createElement('option');
+        var option = document.createElement('option');
         option.value = s.name;
         option.textContent = s.number + '番 ' + s.name;
         if (saved === s.name) {
@@ -932,9 +1266,23 @@
       }
     }
 
+    // ==================== 先生からのメッセージ ====================
+    function renderTeacherMessage(message) {
+      var section = document.getElementById('teacherMessageSection');
+      var content = document.getElementById('teacherMessageContent');
+
+      if (!message || message.trim() === '') {
+        section.style.display = 'none';
+        return;
+      }
+
+      section.style.display = '';
+      content.textContent = message;
+    }
+
     // ==================== 時間割レンダリング ====================
     function renderTimetable(timetable) {
-      const container = document.getElementById('timetableContent');
+      var container = document.getElementById('timetableContent');
 
       if (!timetable || timetable.length === 0) {
         container.innerHTML =
@@ -950,11 +1298,6 @@
       container.innerHTML = '';
 
       timetable.forEach(function (item) {
-        var dotClass = 'subject-dot subject-dot-' + item.subject;
-        if (!document.querySelector('style').textContent.includes('subject-dot-' + item.subject)) {
-          dotClass = 'subject-dot subject-dot-default';
-        }
-
         var card = document.createElement('div');
         card.className = 'period-card';
         card.innerHTML =
@@ -987,9 +1330,78 @@
         : 'subject-color-default';
     }
 
+    // ==================== 今日の持ち物レンダリング ====================
+    function renderTodayItems(todayItems) {
+      var container = document.getElementById('todayItemsContent');
+
+      if (!todayItems || todayItems.length === 0) {
+        container.innerHTML = '<div class="no-items-message">もちものはありません</div>';
+        return;
+      }
+
+      container.innerHTML = '';
+
+      todayItems.forEach(function (entry) {
+        var row = document.createElement('div');
+        row.className = 'items-period-row';
+
+        var labelHtml = '<span class="items-period-label">' + escapeHtml(entry.period) + '</span>';
+        var chipsHtml = '';
+
+        if (entry.items && entry.items.trim() !== '') {
+          var itemList = entry.items.split(',');
+          itemList.forEach(function (item) {
+            var trimmed = item.trim();
+            if (trimmed) {
+              chipsHtml += '<span class="items-chip">' + escapeHtml(trimmed) + '</span>';
+            }
+          });
+        }
+
+        if (!chipsHtml) {
+          chipsHtml = '<span style="font-size:12px;color:var(--text-light);">なし</span>';
+        }
+
+        row.innerHTML = labelHtml + '<div>' + chipsHtml + '</div>';
+        container.appendChild(row);
+      });
+    }
+
+    // ==================== 持ち物チップ生成ヘルパー ====================
+    function renderItemsChips(items) {
+      var html = '';
+      if (!items || items.length === 0) {
+        return '<div class="no-items-message" style="padding:10px;">もちものはありません</div>';
+      }
+
+      items.forEach(function (entry) {
+        var row = '<div class="items-period-row">';
+        row += '<span class="items-period-label">' + escapeHtml(entry.period) + '</span>';
+        row += '<div>';
+
+        if (entry.items && entry.items.trim() !== '') {
+          var itemList = entry.items.split(',');
+          itemList.forEach(function (item) {
+            var trimmed = item.trim();
+            if (trimmed) {
+              row += '<span class="items-chip">' + escapeHtml(trimmed) + '</span>';
+            }
+          });
+        } else {
+          row += '<span style="font-size:12px;color:var(--text-light);">なし</span>';
+        }
+
+        row += '</div></div>';
+        html += row;
+      });
+
+      return html;
+    }
+
     // ==================== 宿題レンダリング ====================
     function renderHomework(homework, submissions) {
       var container = document.getElementById('homeworkContent');
+      var progressContainer = document.getElementById('homeworkProgress');
 
       if (!homework || homework.length === 0) {
         container.innerHTML =
@@ -997,10 +1409,44 @@
           '<span class="material-icons-round">celebration</span>' +
           'しゅくだいはありません' +
           '</div>';
+        progressContainer.innerHTML = '';
         return;
       }
 
+      // プログレスバー計算
+      var total = homework.length;
+      var submitted = 0;
+      homework.forEach(function (hw) {
+        if (submissions && submissions[hw.id]) {
+          submitted++;
+        }
+      });
+
+      if (submitted >= total) {
+        progressContainer.innerHTML =
+          '<span class="homework-all-done">' +
+          '<span class="material-icons-round" style="font-size:14px;vertical-align:middle;">check_circle</span> ' +
+          'すべて提出ずみ！</span>';
+      } else {
+        var percent = Math.round((submitted / total) * 100);
+        progressContainer.innerHTML =
+          '<span>' + submitted + ' / ' + total + ' 完了</span>' +
+          '<div class="progress-bar">' +
+          '<div class="progress-fill" style="width: ' + percent + '%;"></div>' +
+          '</div>';
+      }
+
       container.innerHTML = '';
+
+      // 名前未選択時のガイド表示
+      if (!selectedStudent) {
+        var guide = document.createElement('div');
+        guide.className = 'name-guide';
+        guide.innerHTML =
+          '<span class="material-icons-round">info</span>' +
+          'なまえをえらぶと提出ボタンがつかえるよ';
+        container.appendChild(guide);
+      }
 
       homework.forEach(function (hw) {
         var isSubmitted = submissions && submissions[hw.id];
@@ -1013,6 +1459,11 @@
             '<button class="submit-btn submitted" disabled>' +
             '<span class="material-icons-round">check_circle</span> 提出ずみ' +
             '</button>';
+        } else if (!selectedStudent) {
+          btnHtml =
+            '<button class="submit-btn not-submitted" style="opacity:0.5;cursor:not-allowed;" disabled>' +
+            '<span class="material-icons-round">upload</span> 提出' +
+            '</button>';
         } else {
           btnHtml =
             '<button class="submit-btn not-submitted" onclick="confirmSubmit(\'' +
@@ -1022,13 +1473,25 @@
             '</button>';
         }
 
+        // 期限のハイライト処理
+        var deadlineClass = 'homework-deadline';
+        var deadlineExtra = '';
+
+        if (hw.isOverdue) {
+          deadlineClass += ' deadline-overdue';
+          deadlineExtra = '<span class="overdue-label">きげんすぎています</span>';
+        } else if (hw.isUrgent) {
+          deadlineClass += ' deadline-urgent';
+          deadlineExtra = '<span style="margin-left:4px;">きょう/あしたまで！</span>';
+        }
+
         item.innerHTML =
           '<div class="homework-subject-badge ' + getSubjectColorClass(hw.subject) + '">' +
           escapeHtml(hw.subject) +
           '</div>' +
           '<div class="homework-info">' +
           '<div class="homework-content">' + escapeHtml(hw.content) + '</div>' +
-          '<div class="homework-deadline">きげん: ' + escapeHtml(hw.deadline) + '</div>' +
+          '<div class="' + deadlineClass + '">きげん: ' + escapeHtml(hw.deadline) + deadlineExtra + '</div>' +
           '</div>' +
           btnHtml;
 
@@ -1105,6 +1568,60 @@
 
         container.appendChild(btn);
       });
+    }
+
+    // ==================== 明日の時間割レンダリング ====================
+    function renderTomorrowTimetable(timetable, dayOfWeek, tomorrowItems) {
+      var section = document.getElementById('tomorrowSection');
+      var container = document.getElementById('tomorrowTimetableContent');
+      var titleEl = document.getElementById('tomorrowTitle');
+      var itemsArea = document.getElementById('tomorrowItemsArea');
+      var itemsContent = document.getElementById('tomorrowItemsContent');
+
+      if ((!timetable || timetable.length === 0) && (!tomorrowItems || tomorrowItems.length === 0)) {
+        section.style.display = 'none';
+        return;
+      }
+
+      section.style.display = '';
+
+      // タイトル設定
+      if (dayOfWeek) {
+        titleEl.textContent = 'あしたの時間割（' + dayOfWeek + 'ようび）';
+      } else {
+        titleEl.textContent = 'あしたの時間割';
+      }
+
+      // 時間割描画
+      if (!timetable || timetable.length === 0) {
+        container.innerHTML =
+          '<div class="no-class-message">' +
+          '<span class="material-icons-round">weekend</span>' +
+          'あしたはおやすみです' +
+          '</div>';
+        container.className = '';
+      } else {
+        container.className = 'tomorrow-timetable-grid';
+        container.innerHTML = '';
+
+        timetable.forEach(function (item) {
+          var card = document.createElement('div');
+          card.className = 'period-card';
+          card.innerHTML =
+            '<div class="period-number">' + item.period + '時間目</div>' +
+            '<div class="subject-dot ' + getSubjectDotClass(item.subject) + '"></div>' +
+            '<div class="period-subject">' + escapeHtml(item.subject) + '</div>';
+          container.appendChild(card);
+        });
+      }
+
+      // 明日の持ち物
+      if (tomorrowItems && tomorrowItems.length > 0) {
+        itemsArea.style.display = '';
+        itemsContent.innerHTML = renderItemsChips(tomorrowItems);
+      } else {
+        itemsArea.style.display = 'none';
+      }
     }
 
     // ==================== 連絡事項レンダリング ====================

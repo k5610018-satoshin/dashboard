@@ -248,6 +248,18 @@
       font-size: 12px;
     }
 
+    .btn-outline {
+      background: white;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      padding: 8px 16px;
+      font-size: 13px;
+    }
+
+    .btn-outline:hover {
+      background: #F8F7FF;
+    }
+
     /* ==================== テーブル ==================== */
     .table-container {
       overflow-x: auto;
@@ -323,6 +335,52 @@
       background: #F8F7FF;
     }
 
+    /* ==================== 持ち物テーブル ==================== */
+    .items-edit-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .items-edit-table th,
+    .items-edit-table td {
+      padding: 6px 4px;
+      text-align: center;
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .items-edit-table th {
+      background: var(--accent-orange);
+      color: white;
+      font-size: 12px;
+    }
+
+    .items-edit-table th:first-child {
+      width: 50px;
+    }
+
+    .items-edit-table .day-header {
+      background: #FFF3ED;
+      font-weight: 700;
+      color: var(--text-dark);
+      width: 40px;
+    }
+
+    .items-edit-table input {
+      width: 100%;
+      padding: 6px 4px;
+      border: none;
+      text-align: center;
+      font-family: inherit;
+      font-size: 13px;
+      background: transparent;
+      outline: none;
+    }
+
+    .items-edit-table input:focus {
+      background: #FFF8F5;
+    }
+
     /* ==================== リンク設定 ==================== */
     .link-item {
       display: grid;
@@ -387,6 +445,205 @@
     .summary-submitted { background: linear-gradient(135deg, #00B89420, #55EFC420); color: var(--accent-green); }
     .summary-students { background: linear-gradient(135deg, #FD79A820, #E8439320); color: var(--accent-pink); }
 
+    /* ==================== 提出マトリックス ==================== */
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .matrix-table th,
+    .matrix-table td {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .matrix-table th {
+      background: #F8F9FE;
+      font-weight: 700;
+      color: var(--text-mid);
+      font-size: 12px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .matrix-table th.student-col {
+      text-align: left;
+      min-width: 80px;
+    }
+
+    .matrix-table td.student-name {
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .matrix-table td.submitted {
+      background: #E6FFF5;
+      color: #00B894;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .matrix-table td.not-submitted {
+      background: #FFF0F0;
+      color: #FF7675;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .matrix-progress {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 8px 0;
+    }
+
+    .matrix-progress-label {
+      font-size: 12px;
+      color: var(--text-mid);
+      min-width: 120px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .matrix-progress-bar {
+      flex: 1;
+      height: 8px;
+      background: #F0F0F5;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .matrix-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #00B894, #55EFC4);
+      border-radius: 4px;
+      transition: width 0.4s ease;
+    }
+
+    .matrix-progress-value {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-green);
+      min-width: 40px;
+      text-align: right;
+    }
+
+    .unsubmitted-section {
+      margin-top: 16px;
+      padding: 14px;
+      background: #FFF8F0;
+      border-radius: 8px;
+      border: 1px solid #FFE0C0;
+    }
+
+    .unsubmitted-section h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-orange);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .unsubmitted-hw {
+      margin-bottom: 8px;
+    }
+
+    .unsubmitted-hw .hw-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .unsubmitted-hw .student-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .unsubmitted-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 500;
+      background: #FFF0F0;
+      color: var(--accent-red);
+    }
+
+    /* ==================== 先生メッセージ吹き出し ==================== */
+    .message-preview {
+      margin-top: 16px;
+    }
+
+    .message-preview-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-mid);
+      margin-bottom: 8px;
+    }
+
+    .message-bubble {
+      position: relative;
+      background: linear-gradient(135deg, #6C5CE710, #A29BFE15);
+      border: 1px solid #A29BFE40;
+      border-radius: 16px;
+      border-top-left-radius: 4px;
+      padding: 14px 18px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-dark);
+      white-space: pre-wrap;
+    }
+
+    .message-bubble::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: -8px;
+      width: 0;
+      height: 0;
+      border-right: 8px solid #A29BFE40;
+      border-top: 8px solid transparent;
+      border-bottom: 8px solid transparent;
+    }
+
+    .message-bubble-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #A29BFE25;
+    }
+
+    .message-bubble-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 16px;
+    }
+
+    .message-bubble-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .message-bubble-empty {
+      color: var(--text-light);
+      font-style: italic;
+    }
+
     /* ==================== トースト ==================== */
     .toast {
       position: fixed;
@@ -447,6 +704,25 @@
       display: block;
       margin-bottom: 8px;
     }
+
+    /* ==================== セクション区切り ==================== */
+    .section-divider {
+      margin: 24px 0 16px;
+      padding-top: 16px;
+      border-top: 2px dashed var(--border);
+    }
+
+    /* ==================== CSV ボタン ==================== */
+    .btn-csv {
+      background: #F0F0F5;
+      color: var(--text-dark);
+      padding: 8px 16px;
+      font-size: 13px;
+    }
+
+    .btn-csv:hover {
+      background: #E8E8EE;
+    }
   </style>
 </head>
 <body>
@@ -468,7 +744,10 @@
   </header>
 
   <nav class="tab-bar">
-    <div class="tab-item active" data-tab="timetable" onclick="switchTab('timetable')">
+    <div class="tab-item active" data-tab="message" onclick="switchTab('message')">
+      <span class="material-icons-round">mail</span>メッセージ
+    </div>
+    <div class="tab-item" data-tab="timetable" onclick="switchTab('timetable')">
       <span class="material-icons-round">calendar_today</span>時間割
     </div>
     <div class="tab-item" data-tab="homework" onclick="switchTab('homework')">
@@ -490,16 +769,50 @@
 
   <div class="content">
 
+    <!-- ==================== メッセージタブ ==================== -->
+    <div class="tab-panel active" id="panel-message">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">
+            <span class="material-icons-round" style="color:var(--primary);">mail</span>
+            今日のメッセージ
+          </span>
+          <button class="btn btn-primary btn-sm" onclick="saveMessage()">
+            <span class="material-icons-round" style="font-size:16px;">save</span> 保存
+          </button>
+        </div>
+        <div class="card-body">
+          <div class="form-group">
+            <label class="form-label">児童画面に表示するメッセージを入力</label>
+            <textarea class="form-textarea" id="teacherMessage" placeholder="例：今日も一日がんばろう！持ち物のわすれものに気をつけてね。" style="min-height:120px;"></textarea>
+          </div>
+
+          <div class="message-preview">
+            <div class="message-preview-label">プレビュー（児童画面での表示イメージ）</div>
+            <div class="message-bubble" id="messagePreview">
+              <div class="message-bubble-header">
+                <div class="message-bubble-avatar">
+                  <span class="material-icons-round" style="font-size:18px;">person</span>
+                </div>
+                <span class="message-bubble-name">先生からのメッセージ</span>
+              </div>
+              <div id="messagePreviewText" class="message-bubble-empty">メッセージを入力するとここにプレビューが表示されます</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- ==================== 時間割タブ ==================== -->
-    <div class="tab-panel active" id="panel-timetable">
+    <div class="tab-panel" id="panel-timetable">
       <div class="card">
         <div class="card-header">
           <span class="card-title">
             <span class="material-icons-round" style="color:var(--primary);">edit_calendar</span>
             週間時間割の編集
           </span>
-          <button class="btn btn-primary btn-sm" onclick="saveTimetable()">
-            <span class="material-icons-round" style="font-size:16px;">save</span> 保存
+          <button class="btn btn-primary btn-sm" onclick="saveTimetableAndItems()">
+            <span class="material-icons-round" style="font-size:16px;">save</span> 時間割＆持ち物を保存
           </button>
         </div>
         <div class="card-body">
@@ -517,6 +830,29 @@
                 </tr>
               </thead>
               <tbody id="timetableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="section-divider"></div>
+
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:12px;">
+            <span class="material-icons-round" style="color:var(--accent-orange);font-size:20px;">backpack</span>
+            <span style="font-size:15px;font-weight:700;">持ち物設定</span>
+          </div>
+          <div class="table-container">
+            <table class="items-edit-table" id="itemsTable">
+              <thead>
+                <tr>
+                  <th></th>
+                  <th>1時間目</th>
+                  <th>2時間目</th>
+                  <th>3時間目</th>
+                  <th>4時間目</th>
+                  <th>5時間目</th>
+                  <th>6時間目</th>
+                </tr>
+              </thead>
+              <tbody id="itemsBody"></tbody>
             </table>
           </div>
         </div>
@@ -690,6 +1026,7 @@
               <tr>
                 <th>出席番号</th>
                 <th>名前</th>
+                <th></th>
               </tr>
             </thead>
             <tbody id="studentList"></tbody>
@@ -701,6 +1038,31 @@
     <!-- ==================== 提出状況タブ ==================== -->
     <div class="tab-panel" id="panel-submissions">
       <div class="submission-summary" id="submissionSummary"></div>
+
+      <!-- 提出マトリックス -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">
+            <span class="material-icons-round" style="color:var(--secondary);">grid_on</span>
+            提出マトリックス
+          </span>
+          <button class="btn btn-csv btn-sm" onclick="exportCSV()">
+            <span class="material-icons-round" style="font-size:16px;">download</span> CSVダウンロード
+          </button>
+        </div>
+        <div class="card-body">
+          <div id="matrixProgressBars"></div>
+          <div class="table-container">
+            <table class="matrix-table" id="matrixTable">
+              <thead id="matrixHead"></thead>
+              <tbody id="matrixBody"></tbody>
+            </table>
+          </div>
+          <div id="unsubmittedSection"></div>
+        </div>
+      </div>
+
+      <!-- 提出記録一覧 -->
       <div class="card">
         <div class="card-header">
           <span class="card-title">
@@ -762,17 +1124,24 @@
       var tomorrow = new Date();
       tomorrow.setDate(tomorrow.getDate() + 1);
       document.getElementById('hwDeadline').value = formatDateForInput(tomorrow);
+
+      // メッセージプレビューのリアルタイム更新
+      document.getElementById('teacherMessage').addEventListener('input', function() {
+        updateMessagePreview(this.value);
+      });
     });
 
     function loadAdminData() {
       google.script.run
         .withSuccessHandler(function(data) {
           adminData = data;
+          renderTeacherMessage(data.teacherMessage);
           renderTimetableEditor(data.timetable);
+          renderItemsEditor(data.items);
           renderHomeworkList(data.homework);
           renderAnnouncementList(data.announcements);
           renderStudentList(data.students);
-          renderSubmissions(data.submissions, data.homework, data.students);
+          renderSubmissions(data.submissions, data.homework, data.students, data.submissionMatrix);
           renderLinksEditor(data.links);
         })
         .withFailureHandler(function(error) {
@@ -793,6 +1162,37 @@
       document.getElementById('panel-' + tabName).classList.add('active');
     }
 
+    // ==================== 先生メッセージ ====================
+    function renderTeacherMessage(message) {
+      var textarea = document.getElementById('teacherMessage');
+      textarea.value = message || '';
+      updateMessagePreview(message || '');
+    }
+
+    function updateMessagePreview(text) {
+      var previewText = document.getElementById('messagePreviewText');
+      if (text && text.trim()) {
+        previewText.textContent = text;
+        previewText.className = '';
+      } else {
+        previewText.textContent = 'メッセージを入力するとここにプレビューが表示されます';
+        previewText.className = 'message-bubble-empty';
+      }
+    }
+
+    function saveMessage() {
+      var message = document.getElementById('teacherMessage').value.trim();
+
+      google.script.run
+        .withSuccessHandler(function(result) {
+          showToast(result.message || 'メッセージを保存しました', result.success ? 'success' : 'error');
+        })
+        .withFailureHandler(function(error) {
+          showToast('保存に失敗しました', 'error');
+        })
+        .saveTeacherMessage(message);
+    }
+
     // ==================== 時間割 ====================
     function renderTimetableEditor(timetable) {
       var tbody = document.getElementById('timetableBody');
@@ -806,7 +1206,7 @@
         td.textContent = day;
         tr.appendChild(td);
 
-        var subjects = timetable[day] || ['', '', '', '', '', ''];
+        var subjects = (timetable && timetable[day]) ? timetable[day] : ['', '', '', '', '', ''];
         for (var i = 0; i < 6; i++) {
           var cell = document.createElement('td');
           var input = document.createElement('input');
@@ -822,26 +1222,92 @@
       });
     }
 
-    function saveTimetable() {
-      var data = {};
+    // ==================== 持ち物 ====================
+    function renderItemsEditor(items) {
+      var tbody = document.getElementById('itemsBody');
       var days = ['月', '火', '水', '木', '金'];
-      var inputs = document.querySelectorAll('#timetableBody input');
+      tbody.innerHTML = '';
 
-      inputs.forEach(function(input) {
+      days.forEach(function(day) {
+        var tr = document.createElement('tr');
+        var td = document.createElement('td');
+        td.className = 'day-header';
+        td.textContent = day;
+        tr.appendChild(td);
+
+        var dayItems = (items && items[day]) ? items[day] : ['', '', '', '', '', ''];
+        for (var i = 0; i < 6; i++) {
+          var cell = document.createElement('td');
+          var input = document.createElement('input');
+          input.type = 'text';
+          input.value = dayItems[i] || '';
+          input.dataset.day = day;
+          input.dataset.period = i;
+          input.placeholder = '—';
+          cell.appendChild(input);
+          tr.appendChild(cell);
+        }
+        tbody.appendChild(tr);
+      });
+    }
+
+    function saveTimetableAndItems() {
+      // 時間割データを収集
+      var timetableData = {};
+      var days = ['月', '火', '水', '木', '金'];
+      var timetableInputs = document.querySelectorAll('#timetableBody input');
+
+      timetableInputs.forEach(function(input) {
         var day = input.dataset.day;
         var period = parseInt(input.dataset.period);
-        if (!data[day]) data[day] = ['', '', '', '', '', ''];
-        data[day][period] = input.value.trim();
+        if (!timetableData[day]) timetableData[day] = ['', '', '', '', '', ''];
+        timetableData[day][period] = input.value.trim();
       });
+
+      // 持ち物データを収集
+      var itemsData = {};
+      var itemsInputs = document.querySelectorAll('#itemsBody input');
+
+      itemsInputs.forEach(function(input) {
+        var day = input.dataset.day;
+        var period = parseInt(input.dataset.period);
+        if (!itemsData[day]) itemsData[day] = ['', '', '', '', '', ''];
+        itemsData[day][period] = input.value.trim();
+      });
+
+      // 時間割を保存
+      var timetableSaved = false;
+      var itemsSaved = false;
 
       google.script.run
         .withSuccessHandler(function(result) {
-          showToast(result.message, result.success ? 'success' : 'error');
+          timetableSaved = true;
+          if (itemsSaved) {
+            showToast('時間割と持ち物を保存しました', 'success');
+          }
         })
         .withFailureHandler(function(error) {
-          showToast('保存に失敗しました', 'error');
+          showToast('時間割の保存に失敗しました', 'error');
         })
-        .saveTimetable(data);
+        .saveTimetable(timetableData);
+
+      // 持ち物を保存
+      google.script.run
+        .withSuccessHandler(function(result) {
+          itemsSaved = true;
+          if (timetableSaved) {
+            showToast('時間割と持ち物を保存しました', 'success');
+          }
+        })
+        .withFailureHandler(function(error) {
+          showToast('持ち物の保存に失敗しました', 'error');
+        })
+        .saveItems(itemsData);
+    }
+
+    // 後方互換性のため saveTimetable も残す
+    function saveTimetable() {
+      saveTimetableAndItems();
     }
 
     // ==================== 宿題 ====================
@@ -1008,7 +1474,7 @@
       tbody.innerHTML = '';
 
       if (!students || students.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="2" class="empty-state">児童が登録されていません</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="3" class="empty-state">児童が登録されていません</td></tr>';
         return;
       }
 
@@ -1016,13 +1482,28 @@
         var tr = document.createElement('tr');
         tr.innerHTML =
           '<td>' + escapeHtml(String(s.number)) + '</td>' +
-          '<td>' + escapeHtml(s.name) + '</td>';
+          '<td>' + escapeHtml(s.name) + '</td>' +
+          '<td><button class="btn btn-danger" onclick="deleteStudent(\'' + escapeHtml(s.name) + '\')">削除</button></td>';
         tbody.appendChild(tr);
       });
     }
 
+    function deleteStudent(studentName) {
+      if (!confirm('「' + studentName + '」を削除しますか？この操作は取り消せません。')) return;
+
+      google.script.run
+        .withSuccessHandler(function(result) {
+          showToast(result.message || '児童を削除しました', result.success ? 'success' : 'error');
+          if (result.success) loadAdminData();
+        })
+        .withFailureHandler(function(error) {
+          showToast('削除に失敗しました', 'error');
+        })
+        .deleteStudent(studentName);
+    }
+
     // ==================== 提出状況 ====================
-    function renderSubmissions(submissions, homework, students) {
+    function renderSubmissions(submissions, homework, students, submissionMatrix) {
       // サマリー
       var summaryDiv = document.getElementById('submissionSummary');
       var hwCount = homework ? homework.filter(function(h) { return h.active; }).length : 0;
@@ -1043,7 +1524,10 @@
         '<div class="label">登録児童数</div>' +
         '</div>';
 
-      // 一覧
+      // 提出マトリックスの描画
+      renderSubmissionMatrix(submissionMatrix, homework, students);
+
+      // 提出記録一覧
       var tbody = document.getElementById('submissionList');
       tbody.innerHTML = '';
 
@@ -1060,6 +1544,217 @@
           '<td>' + escapeHtml(sub.timestamp) + '</td>';
         tbody.appendChild(tr);
       });
+    }
+
+    function renderSubmissionMatrix(matrix, homework, students) {
+      var thead = document.getElementById('matrixHead');
+      var tbody = document.getElementById('matrixBody');
+      var progressDiv = document.getElementById('matrixProgressBars');
+      var unsubmittedDiv = document.getElementById('unsubmittedSection');
+
+      thead.innerHTML = '';
+      tbody.innerHTML = '';
+      progressDiv.innerHTML = '';
+      unsubmittedDiv.innerHTML = '';
+
+      // 有効な宿題のみ
+      var activeHomework = homework ? homework.filter(function(h) { return h.active; }) : [];
+
+      if (activeHomework.length === 0 || !students || students.length === 0) {
+        tbody.innerHTML = '<tr><td class="empty-state" style="border:none;">有効な宿題または児童データがありません</td></tr>';
+        return;
+      }
+
+      // マトリックスデータの構築（submissionMatrix がある場合はそれを使用、なければ空）
+      var matrixData = matrix || {};
+
+      // ヘッダー行
+      var headerRow = document.createElement('tr');
+      var thStudent = document.createElement('th');
+      thStudent.className = 'student-col';
+      thStudent.textContent = '児童名';
+      headerRow.appendChild(thStudent);
+
+      activeHomework.forEach(function(hw) {
+        var th = document.createElement('th');
+        th.textContent = hw.subject;
+        th.title = hw.content;
+        headerRow.appendChild(th);
+      });
+      thead.appendChild(headerRow);
+
+      // 各宿題の提出率を計算
+      var hwSubmissionCounts = {};
+      var hwUnsubmitted = {};
+      activeHomework.forEach(function(hw) {
+        hwSubmissionCounts[hw.id] = 0;
+        hwUnsubmitted[hw.id] = [];
+      });
+
+      // ボディ行
+      students.forEach(function(s) {
+        var tr = document.createElement('tr');
+        var tdName = document.createElement('td');
+        tdName.className = 'student-name';
+        tdName.textContent = s.name;
+        tr.appendChild(tdName);
+
+        activeHomework.forEach(function(hw) {
+          var td = document.createElement('td');
+          var isSubmitted = false;
+
+          // matrixData から提出状態を判定
+          if (matrixData[hw.id] && matrixData[hw.id][s.name]) {
+            isSubmitted = true;
+          }
+
+          if (isSubmitted) {
+            td.className = 'submitted';
+            td.textContent = '\u25CB'; // ○
+            hwSubmissionCounts[hw.id]++;
+          } else {
+            td.className = 'not-submitted';
+            td.textContent = '\u2715'; // ✕
+            hwUnsubmitted[hw.id].push(s.name);
+          }
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+
+      // プログレスバー
+      activeHomework.forEach(function(hw) {
+        var count = hwSubmissionCounts[hw.id];
+        var total = students.length;
+        var pct = total > 0 ? Math.round((count / total) * 100) : 0;
+
+        var div = document.createElement('div');
+        div.className = 'matrix-progress';
+        div.innerHTML =
+          '<span class="matrix-progress-label" title="' + escapeAttr(hw.content) + '">' + escapeHtml(hw.subject) + ': ' + escapeHtml(hw.content) + '</span>' +
+          '<div class="matrix-progress-bar"><div class="matrix-progress-fill" style="width:' + pct + '%"></div></div>' +
+          '<span class="matrix-progress-value">' + pct + '%</span>';
+        progressDiv.appendChild(div);
+      });
+
+      // 未提出者セクション
+      var hasUnsubmitted = false;
+      activeHomework.forEach(function(hw) {
+        if (hwUnsubmitted[hw.id].length > 0) hasUnsubmitted = true;
+      });
+
+      if (hasUnsubmitted) {
+        var section = document.createElement('div');
+        section.className = 'unsubmitted-section';
+        var title = document.createElement('h4');
+        title.innerHTML = '<span class="material-icons-round" style="font-size:16px;">warning</span> 未提出者';
+        section.appendChild(title);
+
+        activeHomework.forEach(function(hw) {
+          if (hwUnsubmitted[hw.id].length === 0) return;
+
+          var hwDiv = document.createElement('div');
+          hwDiv.className = 'unsubmitted-hw';
+
+          var label = document.createElement('div');
+          label.className = 'hw-label';
+          label.textContent = hw.subject + '「' + hw.content + '」(' + hwUnsubmitted[hw.id].length + '名)';
+          hwDiv.appendChild(label);
+
+          var tags = document.createElement('div');
+          tags.className = 'student-tags';
+          hwUnsubmitted[hw.id].forEach(function(name) {
+            var tag = document.createElement('span');
+            tag.className = 'unsubmitted-tag';
+            tag.textContent = name;
+            tags.appendChild(tag);
+          });
+          hwDiv.appendChild(tags);
+          section.appendChild(hwDiv);
+        });
+
+        unsubmittedDiv.appendChild(section);
+      }
+    }
+
+    // ==================== CSVエクスポート ====================
+    function exportCSV() {
+      if (!adminData) {
+        showToast('データが読み込まれていません', 'error');
+        return;
+      }
+
+      var homework = adminData.homework || [];
+      var students = adminData.students || [];
+      var matrix = adminData.submissionMatrix || {};
+      var activeHomework = homework.filter(function(h) { return h.active; });
+
+      if (activeHomework.length === 0 || students.length === 0) {
+        showToast('エクスポートするデータがありません', 'error');
+        return;
+      }
+
+      // CSV構築
+      var rows = [];
+
+      // ヘッダー行
+      var header = ['出席番号', '児童名'];
+      activeHomework.forEach(function(hw) {
+        header.push(hw.subject + ' - ' + hw.content);
+      });
+      rows.push(header);
+
+      // データ行
+      students.forEach(function(s) {
+        var row = [String(s.number), s.name];
+        activeHomework.forEach(function(hw) {
+          var isSubmitted = matrix[hw.id] && matrix[hw.id][s.name];
+          row.push(isSubmitted ? '\u25CB' : '\u2715');
+        });
+        rows.push(row);
+      });
+
+      // 提出率行
+      var rateRow = ['', '提出率'];
+      activeHomework.forEach(function(hw) {
+        var count = 0;
+        students.forEach(function(s) {
+          if (matrix[hw.id] && matrix[hw.id][s.name]) count++;
+        });
+        var pct = students.length > 0 ? Math.round((count / students.length) * 100) : 0;
+        rateRow.push(pct + '%');
+      });
+      rows.push(rateRow);
+
+      // CSV文字列を生成
+      var csvContent = rows.map(function(row) {
+        return row.map(function(cell) {
+          // セル内にカンマや改行やダブルクォートがある場合の処理
+          var escaped = String(cell).replace(/"/g, '""');
+          if (escaped.indexOf(',') !== -1 || escaped.indexOf('\n') !== -1 || escaped.indexOf('"') !== -1) {
+            return '"' + escaped + '"';
+          }
+          return escaped;
+        }).join(',');
+      }).join('\r\n');
+
+      // BOM付きUTF-8でBlobを生成
+      var bom = '\uFEFF';
+      var blob = new Blob([bom + csvContent], { type: 'text/csv;charset=utf-8;' });
+
+      // ダウンロード
+      var link = document.createElement('a');
+      var today = new Date();
+      var dateStr = formatDateForInput(today);
+      link.href = URL.createObjectURL(blob);
+      link.download = '提出状況_' + dateStr + '.csv';
+      link.style.display = 'none';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(link.href);
+
+      showToast('CSVファイルをダウンロードしました', 'success');
     }
 
     // ==================== リンク設定 ====================
